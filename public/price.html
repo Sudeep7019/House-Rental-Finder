@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Price - House Finder</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #eef2f3;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #2c3e50;
+      color: white;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo img {
+      height: 40px;
+      width: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 5px 10px;
+    }
+
+    nav a:hover,
+    nav a.active {
+      background-color: #ffcc00;
+      color: black;
+      border-radius: 5px;
+    }
+
+    .main {
+      padding: 40px 20px;
+      max-width: 900px;
+      margin: auto;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .main h2 {
+      margin-bottom: 20px;
+    }
+
+    .price-range {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .price-range input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    .price-range label {
+      font-weight: bold;
+    }
+
+    .price-range button {
+      background-color: #2c3e50;
+      color: white;
+      border: none;
+      padding: 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .price-range button:hover {
+      background-color: #1a252f;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <img src="images/logo.png" alt="Logo" />
+      House Finder
+    </div>
+    <nav>
+      <ul>
+        <li><a href="home.html">Home</a></li>
+        <li><a href="rented-houses.html">Rented Houses</a></li>
+        <li><a href="price.html" class="active">Price</a></li>
+        <li><a href="sort.html">Sort By</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="main">
+    <h2>💸 Price Range</h2>
+    <div class="price-range">
+      <label for="minPrice">Minimum Rent</label>
+      <input type="number" id="minPrice" placeholder="Enter minimum rent in ₹" />
+
+      <label for="maxPrice">Maximum Rent</label>
+      <input type="number" id="maxPrice" placeholder="Enter maximum rent in ₹" />
+
+      <button onclick="filterPrice()">Apply Price Range</button>
+    </div>
+
+    <div id="filteredResults" style="margin-top: 40px;">
+      <h3>Filtered Houses</h3>
+      <div class="house-list" id="houseList">
+        <!-- Filtered houses will appear here -->
+      </div>
+    </div>
+  </section>
+
+  <script>
+    function filterPrice() {
+      const minPrice = document.getElementById("minPrice").value;
+      const maxPrice = document.getElementById("maxPrice").value;
+
+      if (minPrice && maxPrice) {
+        alert(`Filtering houses between ₹${minPrice} and ₹${maxPrice}`);
+        // You can implement the filter logic here, e.g., fetch filtered house listings from a database or array
+      } else {
+        alert("Please enter both minimum and maximum rent values.");
+      }
+    }
+  </script>
+</body>
+</html>
